@@ -1,0 +1,554 @@
+﻿<Window x:Class="Service.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Service"
+        mc:Ignorable="d"
+        Title="Автосервис - Управление" 
+        Height="600" 
+        Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="#0078D7" Padding="10">
+            <TextBlock Text="АВТОСЕРВИС - СИСТЕМА УПРАВЛЕНИЯ" 
+                       Foreground="White" 
+                       FontSize="18" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Основной контент -->
+        <TabControl Grid.Row="1" Margin="5">
+
+            <!-- Вкладка Клиенты -->
+            <TabItem Header="👥 Клиенты">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Панель инструментов -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button x:Name="btnAddClient" Content="➕ Добавить" 
+                                Width="100" Height="30" Margin="5" 
+                                Background="#0078D7" Foreground="White"
+                                Click="BtnAddClient_Click"/>
+                        <Button x:Name="btnEditClient" Content="✏️ Изменить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnEditClient_Click"/>
+                        <Button x:Name="btnDeleteClient" Content="❌ Удалить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#D83B01" Foreground="White"
+                                Click="BtnDeleteClient_Click"/>
+                        <Button x:Name="btnRefreshClients" Content="🔄 Обновить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnRefreshClients_Click"/>
+                        <Separator Width="20" Visibility="Hidden"/>
+                        <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox x:Name="txtSearchClient" Width="200" Height="30" Margin="5"
+                                 TextChanged="TxtSearchClient_TextChanged"/>
+                    </StackPanel>
+
+                    <!-- Таблица -->
+                    <DataGrid x:Name="dgClients" 
+                              Grid.Row="1" 
+                              Margin="10" 
+                              AutoGenerateColumns="False"
+                              SelectionMode="Single"
+                              IsReadOnly="True"
+                              SelectionChanged="DgClients_SelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Код_клиента}" Width="60"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding ФИО}" Width="250"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Телефон}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Статус -->
+                    <StatusBar Grid.Row="2">
+                        <StatusBarItem>
+                            <TextBlock x:Name="tbClientStatus" Text="Готово"/>
+                        </StatusBarItem>
+                        <StatusBarItem HorizontalAlignment="Right">
+                            <TextBlock x:Name="tbClientCount" Text="0 записей"/>
+                        </StatusBarItem>
+                    </StatusBar>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Автомобили -->
+            <TabItem Header="🚗 Автомобили">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Панель инструментов -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button x:Name="btnAddCar" Content="➕ Добавить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#0078D7" Foreground="White"
+                                Click="BtnAddCar_Click"/>
+                        <Button x:Name="btnEditCar" Content="✏️ Изменить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnEditCar_Click"/>
+                        <Button x:Name="btnDeleteCar" Content="❌ Удалить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#D83B01" Foreground="White"
+                                Click="BtnDeleteCar_Click"/>
+                        <Button x:Name="btnRefreshCars" Content="🔄 Обновить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnRefreshCars_Click"/>
+                    </StackPanel>
+
+                    <!-- Таблица -->
+                    <DataGrid x:Name="dgCars" 
+                              Grid.Row="1" 
+                              Margin="10" 
+                              AutoGenerateColumns="False"
+                              SelectionMode="Single"
+                              IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Код_автомобиля}" Width="60"/>
+                            <DataGridTextColumn Header="Гос. номер" Binding="{Binding Государственный_номер}" Width="100"/>
+                            <DataGridTextColumn Header="Марка" Binding="{Binding Марка}" Width="120"/>
+                            <DataGridTextColumn Header="Модель" Binding="{Binding Модель}" Width="120"/>
+                            <DataGridTextColumn Header="Год" Binding="{Binding Год_выпуска}" Width="70"/>
+                            <DataGridTextColumn Header="Пробег" Binding="{Binding Пробег, StringFormat=\{0\} км}" Width="80"/>
+                            <DataGridTextColumn Header="Цвет" Binding="{Binding Цвет}" Width="100"/>
+                            <DataGridTextColumn Header="Владелец" Binding="{Binding Владелец}" Width="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Статус -->
+                    <StatusBar Grid.Row="2">
+                        <StatusBarItem>
+                            <TextBlock x:Name="tbCarStatus" Text="Готово"/>
+                        </StatusBarItem>
+                    </StatusBar>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Заказы -->
+            <TabItem Header="📋 Заказы">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Панель инструментов -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button x:Name="btnAddOrder" Content="➕ Новый заказ" 
+                                Width="120" Height="30" Margin="5"
+                                Background="#107C10" Foreground="White"
+                                Click="BtnAddOrder_Click"/>
+                        <Button x:Name="btnCompleteOrder" Content="✅ Завершить" 
+                                Width="120" Height="30" Margin="5"
+                                Click="BtnCompleteOrder_Click"/>
+                        <Button x:Name="btnCancelOrder" Content="❌ Отменить" 
+                                Width="120" Height="30" Margin="5"
+                                Background="#D83B01" Foreground="White"
+                                Click="BtnCancelOrder_Click"/>
+                        <Button x:Name="btnRefreshOrders" Content="🔄 Обновить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnRefreshOrders_Click"/>
+                        <Separator Width="20" Visibility="Hidden"/>
+                        <RadioButton x:Name="rbAllOrders" Content="Все" GroupName="OrdersFilter" 
+                                     IsChecked="True" Margin="5" Checked="RbOrdersFilter_Checked"/>
+                        <RadioButton x:Name="rbActiveOrders" Content="Активные" GroupName="OrdersFilter" 
+                                     Margin="5" Checked="RbOrdersFilter_Checked"/>
+                        <RadioButton x:Name="rbCompletedOrders" Content="Завершенные" GroupName="OrdersFilter" 
+                                     Margin="5" Checked="RbOrdersFilter_Checked"/>
+                    </StackPanel>
+
+                    <!-- Таблица -->
+                    <DataGrid x:Name="dgOrders" 
+                              Grid.Row="1" 
+                              Margin="10" 
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№ заказа" Binding="{Binding Номер_заказа}" Width="80"/>
+                            <DataGridTextColumn Header="Дата начала" 
+                                                Binding="{Binding Дата_начала_работ, StringFormat=\{0:dd.MM.yyyy\}}" 
+                                                Width="100"/>
+                            <DataGridTextColumn Header="Дата завершения" 
+                                                Binding="{Binding Дата_завершения, StringFormat=\{0:dd.MM.yyyy\}}" 
+                                                Width="100"/>
+                            <DataGridTextColumn Header="Автомобиль" Binding="{Binding Автомобиль}" Width="150"/>
+                            <DataGridTextColumn Header="Проблема" Binding="{Binding Описание_проблемы}" Width="200"/>
+                            <DataGridTextColumn Header="Стоимость" 
+                                                Binding="{Binding Общая_стоимость, StringFormat=\{0:C\}}" 
+                                                Width="100"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Статус}" Width="100">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="Black"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Статус}" Value="Активен">
+                                                <Setter Property="Foreground" Value="Green"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Статус}" Value="Завершен">
+                                                <Setter Property="Foreground" Value="Blue"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Статус}" Value="Отменен">
+                                                <Setter Property="Foreground" Value="Red"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Запчасти -->
+            <TabItem Header="🔧 Запчасти">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Панель инструментов -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button x:Name="btnAddPart" Content="➕ Добавить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#0078D7" Foreground="White"
+                                Click="BtnAddPart_Click"/>
+                        <Button x:Name="btnEditPart" Content="✏️ Изменить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnEditPart_Click"/>
+                        <Button x:Name="btnDeletePart" Content="❌ Удалить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#D83B01" Foreground="White"
+                                Click="BtnDeletePart_Click"/>
+                        <Button x:Name="btnRefreshParts" Content="🔄 Обновить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnRefreshParts_Click"/>
+                        <Separator Width="20" Visibility="Hidden"/>
+                        <TextBlock Text="На складе менее:" VerticalAlignment="Center" Margin="5,0"/>
+                        <TextBox x:Name="txtLowStock" Width="50" Height="30" Margin="5" Text="5"/>
+                        <Button x:Name="btnShowLowStock" Content="Показать" 
+                                Width="80" Height="30" Margin="5"
+                                Click="BtnShowLowStock_Click"/>
+                    </StackPanel>
+
+                    <!-- Таблица -->
+                    <DataGrid x:Name="dgParts" 
+                              Grid.Row="1" 
+                              Margin="10" 
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Код_запчасти}" Width="60"/>
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding Наименование_запчасти}" Width="250"/>
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Описание}" Width="200"/>
+                            <DataGridTextColumn Header="Цена" 
+                                                Binding="{Binding Цена, StringFormat=\{0:C\}}" 
+                                                Width="90"/>
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Количество_на_складе}" Width="90">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="Black"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Количество_на_складе}" Value="0">
+                                                <Setter Property="Foreground" Value="Red"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Количество_на_складе}" Value="1">
+                                                <Setter Property="Foreground" Value="Orange"/>
+                                                <Setter Property="FontWeight" Value="Bold"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Количество_на_складе}" Value="2">
+                                                <Setter Property="Foreground" Value="Orange"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Количество_на_складе}" Value="3">
+                                                <Setter Property="Foreground" Value="Orange"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Количество_на_складе}" Value="4">
+                                                <Setter Property="Foreground" Value="Orange"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Поставщик" Binding="{Binding Поставщик}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Услуги -->
+            <TabItem Header="🛠️ Услуги">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Панель инструментов -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button x:Name="btnAddService" Content="➕ Добавить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#0078D7" Foreground="White"
+                                Click="BtnAddService_Click"/>
+                        <Button x:Name="btnEditService" Content="✏️ Изменить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnEditService_Click"/>
+                        <Button x:Name="btnDeleteService" Content="❌ Удалить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#D83B01" Foreground="White"
+                                Click="BtnDeleteService_Click"/>
+                        <Button x:Name="btnRefreshServices" Content="🔄 Обновить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnRefreshServices_Click"/>
+                    </StackPanel>
+
+                    <!-- Таблица -->
+                    <DataGrid x:Name="dgServices" 
+                              Grid.Row="1" 
+                              Margin="10" 
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Код_услуги}" Width="60"/>
+                            <DataGridTextColumn Header="Услуга" Binding="{Binding Наименование_услуги}" Width="200"/>
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Описание}" Width="250"/>
+                            <DataGridTextColumn Header="Цена" 
+                                                Binding="{Binding Цена, StringFormat=\{0:C\}}" 
+                                                Width="90"/>
+                            <DataGridTextColumn Header="Норма часов" Binding="{Binding Норма_часов}" Width="90"/>
+                            <DataGridTextColumn Header="Ответственный" Binding="{Binding Работник}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Сотрудники -->
+            <TabItem Header="👷 Сотрудники">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Панель инструментов -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button x:Name="btnAddWorker" Content="➕ Добавить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#0078D7" Foreground="White"
+                                Click="BtnAddWorker_Click"/>
+                        <Button x:Name="btnEditWorker" Content="✏️ Изменить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnEditWorker_Click"/>
+                        <Button x:Name="btnDeleteWorker" Content="❌ Удалить" 
+                                Width="100" Height="30" Margin="5"
+                                Background="#D83B01" Foreground="White"
+                                Click="BtnDeleteWorker_Click"/>
+                        <Button x:Name="btnRefreshWorkers" Content="🔄 Обновить" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnRefreshWorkers_Click"/>
+                    </StackPanel>
+
+                    <!-- Таблица -->
+                    <DataGrid x:Name="dgWorkers" 
+                              Grid.Row="1" 
+                              Margin="10" 
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Код_работника}" Width="60"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding ФИО}" Width="200"/>
+                            <DataGridTextColumn Header="Должность" Binding="{Binding Должность}" Width="150"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Телефон}" Width="120"/>
+                            <DataGridTextColumn Header="Оклад" 
+                                                Binding="{Binding Оклад, StringFormat=\{0:C\}}" 
+                                                Width="100"/>
+                            <DataGridTextColumn Header="Дата приема" 
+                                                Binding="{Binding Дата_приема_на_работу, StringFormat=\{0:dd.MM.yyyy\}}" 
+                                                Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🏢 Поставщики">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Панель инструментов -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button x:Name="btnAddSupplier" Content="➕ Добавить" 
+                    Width="100" Height="30" Margin="5"
+                    Background="#0078D7" Foreground="White"
+                    Click="BtnAddSupplier_Click"/>
+                        <Button x:Name="btnEditSupplier" Content="✏️ Изменить" 
+                    Width="100" Height="30" Margin="5"
+                    Click="BtnEditSupplier_Click"/>
+                        <Button x:Name="btnDeleteSupplier" Content="❌ Удалить" 
+                    Width="100" Height="30" Margin="5"
+                    Background="#D83B01" Foreground="White"
+                    Click="BtnDeleteSupplier_Click"/>
+                        <Button x:Name="btnRefreshSuppliers" Content="🔄 Обновить" 
+                    Width="100" Height="30" Margin="5"
+                    Click="BtnRefreshSuppliers_Click"/>
+                    </StackPanel>
+
+                    <!-- Таблица -->
+                    <DataGrid x:Name="dgSuppliers" 
+                  Grid.Row="1" 
+                  Margin="10" 
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Код_поставщика}" Width="60"/>
+                            <DataGridTextColumn Header="Название компании" Binding="{Binding Название_компании}" Width="200"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Контактный_телефон}" Width="120"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Электронная_почта}" Width="150"/>
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding Адрес}" Width="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Статус -->
+                    <StatusBar Grid.Row="2">
+                        <StatusBarItem>
+                            <TextBlock x:Name="tbSupplierStatus" Text="Готово"/>
+                        </StatusBarItem>
+                    </StatusBar>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="👔 Менеджеры">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Панель инструментов -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <Button x:Name="btnAddManager" Content="➕ Добавить" 
+                    Width="100" Height="30" Margin="5"
+                    Background="#0078D7" Foreground="White"
+                    Click="BtnAddManager_Click"/>
+                        <Button x:Name="btnEditManager" Content="✏️ Изменить" 
+                    Width="100" Height="30" Margin="5"
+                    Click="BtnEditManager_Click"/>
+                        <Button x:Name="btnDeleteManager" Content="❌ Удалить" 
+                    Width="100" Height="30" Margin="5"
+                    Background="#D83B01" Foreground="White"
+                    Click="BtnDeleteManager_Click"/>
+                        <Button x:Name="btnRefreshManagers" Content="🔄 Обновить" 
+                    Width="100" Height="30" Margin="5"
+                    Click="BtnRefreshManagers_Click"/>
+                    </StackPanel>
+
+                    <!-- Таблица -->
+                    <DataGrid x:Name="dgManagers" 
+                  Grid.Row="1" 
+                  Margin="10" 
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Код" Binding="{Binding Код_менеджера}" Width="60"/>
+                            <DataGridTextColumn Header="ФИО" Binding="{Binding ФИО}" Width="200"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Телефон}" Width="120"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Электронная_почта}" Width="150"/>
+                            <DataGridTextColumn Header="Дата приема" 
+                                    Binding="{Binding Дата_приема_на_работу, StringFormat=\{0:dd.MM.yyyy\}}" 
+                                    Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Статус -->
+                    <StatusBar Grid.Row="2">
+                        <StatusBarItem>
+                            <TextBlock x:Name="tbManagerStatus" Text="Готово"/>
+                        </StatusBarItem>
+                    </StatusBar>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка Отчеты -->
+            <TabItem Header="📊 Отчеты">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Фильтры -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+                        <TextBlock Text="Период с:" VerticalAlignment="Center" Margin="5,0"/>
+                        <DatePicker x:Name="dpFrom" Width="120" Margin="5" SelectedDate="2025-01-01"/>
+                        <TextBlock Text="по:" VerticalAlignment="Center" Margin="5,0"/>
+                        <DatePicker x:Name="dpTo" Width="120" Margin="5" SelectedDate="2026-12-31"/>
+                        <Button x:Name="btnGenerateReport" Content="📈 Сформировать" 
+                                Width="120" Height="30" Margin="5"
+                                Background="#0078D7" Foreground="White"
+                                Click="BtnGenerateReport_Click"/>
+                        <Separator Width="20" Visibility="Hidden"/>
+                        <Button x:Name="btnRevenueReport" Content="💰 Выручка" 
+                                Width="100" Height="30" Margin="5"
+                                Click="BtnRevenueReport_Click"/>
+                        <Button x:Name="btnPopularServices" Content="🏆 Популярные услуги" 
+                                Width="150" Height="30" Margin="5"
+                                Click="BtnPopularServices_Click"/>
+                    </StackPanel>
+
+                    <!-- Параметры отчета -->
+                    <WrapPanel Grid.Row="1" Margin="10">
+                        <RadioButton x:Name="rbOrdersReport" Content="Заказы" GroupName="ReportType" 
+                                     IsChecked="True" Margin="5" Checked="RbReportType_Checked"/>
+                        <RadioButton x:Name="rbClientsReport" Content="Клиенты" GroupName="ReportType" 
+                                     Margin="5" Checked="RbReportType_Checked"/>
+                        <RadioButton x:Name="rbCarsReport" Content="Автомобили" GroupName="ReportType" 
+                                     Margin="5" Checked="RbReportType_Checked"/>
+                        <RadioButton x:Name="rbPartsReport" Content="Запчасти" GroupName="ReportType" 
+                                     Margin="5" Checked="RbReportType_Checked"/>
+                    </WrapPanel>
+
+                    <!-- Результаты отчета -->
+                    <DataGrid x:Name="dgReport" 
+                              Grid.Row="2" 
+                              Margin="10" 
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"/>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+       
+
+    </Grid>
+</Window>
+
